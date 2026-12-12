@@ -1,0 +1,272 @@
+/* Khusus Beranda */
+
+/* Hero */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 520px;
+    overflow: hidden;
+    background: var(--mint);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: center / cover no-repeat;
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.25) 55%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+.hero .wrap {
+    position: relative;
+    width: 100%;
+}
+
+.hero-txt {
+    max-width: 560px;
+    padding: 64px 0;
+    color: #FFFFFF;
+}
+
+.hero h1 {
+    margin: 24px 0 16px;
+    color: #FFFFFF;
+    font-size: 56px;
+}
+
+.hero p {
+    margin: 0 0 32px;
+}
+
+.hero-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Judul section */
+.sec-title {
+    margin: 96px 0 40px;
+    text-align: center;
+}
+
+.sec-title.left {
+    text-align: left;
+}
+
+.sec-title h2 {
+    margin: 0 0 8px;
+}
+
+.sec-title p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin: 96px 0 24px;
+}
+
+.head h2 {
+    margin: 0;
+}
+
+.more {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+
+.eyebrow.light {
+    color: #FFFFFF;
+}
+
+/* Kartu keunggulan */
+.feat {
+    padding: 32px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.feat h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.feat p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ic {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    color: var(--pink);
+}
+
+/* Custom cake */
+.photo {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--mint) center / cover no-repeat;
+}
+
+.cta-row {
+    margin: 40px 0 0;
+}
+
+/* Cara pesan */
+.steps-sec {
+    margin-top: 96px;
+    padding-bottom: 72px;
+    background: var(--mint-soft);
+}
+
+.steps-sec .sec-title {
+    margin-top: 0;
+    padding-top: 72px;
+}
+
+.steps4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.st {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--pink);
+    text-align: center;
+}
+
+.st small {
+    color: #888888;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.st b {
+    color: var(--ink);
+    font: 400 18px 'Playfair Display', serif;
+}
+
+.sep {
+    color: #BBBBBB;
+}
+
+/* Banner member */
+.member {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 64px;
+    padding: 40px 48px;
+    border-radius: var(--radius);
+    background: var(--pink);
+    color: #FFFFFF;
+}
+
+.member h2 {
+    margin: 0 0 8px;
+    color: #FFFFFF;
+}
+
+.member p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .sec-title {
+        margin-top: 64px;
+    }
+
+    .steps4 {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .sep {
+        display: none;
+    }
+
+    .member {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+    }
+    /* Tablet */
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .member {
+        padding: 32px;
+    }
+}
+
+/* Layar sangat kecil */
+@media (max-width: 480px) {
+    .hero-txt {
+        padding: 48px 0;
+    }
+
+    .hero-btn .btn,
+    .member .btn {
+        width: 100%;
+    }
+
+    .head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+}

@@ -1,0 +1,173 @@
+/* Keranjang & Wishlist */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+    align-items: start;
+    margin-top: 8px;
+}
+
+/* Daftar item */
+.cart-list {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+}
+
+.cart-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--mint-soft);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cart-list input[type="checkbox"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: auto 96px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.cart-row:hover {
+    background: #FCFCFC;
+}
+
+.cart-row.busy {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.cart-thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: var(--mint) center / cover no-repeat;
+}
+
+.cart-thumb.no-photo {
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.cart-info h3 {
+    margin: 4px 0;
+    font-size: 18px;
+}
+
+.cart-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cart-price {
+    margin: 8px 0 0;
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn.small {
+    min-height: 44px;
+    padding: 8px 20px;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+    background: var(--pink-soft);
+    color: var(--pink);
+}
+
+/* Ringkasan */
+.cart-summary form {
+    margin: 0;
+}
+
+.cart-summary .hint {
+    margin: 0;
+}
+
+.cart-summary .btn:disabled {
+    margin-top: 16px;
+}
+
+.cart-summary .total {
+    margin-top: 16px;
+}
+
+.cart-summary .total b {
+    color: var(--pink);
+}
+
+.empty-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.empty-actions .btn {
+    margin-top: 0;
+}
+
+/* HP */
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .cart-row {
+        grid-template-columns: auto 72px 1fr;
+        gap: 12px 16px;
+        padding: 16px;
+    }
+
+    .cart-info h3 {
+        font-size: 16px;
+    }
+
+    .cart-actions {
+        grid-column: 2 / -1;
+        justify-content: space-between;
+    }
+    .delete-form {
+    margin: 0;
+}
+}

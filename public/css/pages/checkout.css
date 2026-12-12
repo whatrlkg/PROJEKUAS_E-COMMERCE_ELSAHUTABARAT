@@ -1,0 +1,515 @@
+/* Checkout */
+
+/* Langkah */
+.progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.progress li,
+.progress a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress .done a,
+.progress .now {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.progress .done .i {
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #FFFFFF;
+}
+
+.progress .line {
+    width: 64px;
+    height: 1px;
+    background: var(--line);
+}
+
+.page-head {
+    margin: 32px 0 24px;
+}
+
+.page-head h1 {
+    margin: 0 0 8px;
+}
+
+.hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Tata letak */
+.checkout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+}
+
+.checkout-main {
+    display: grid;
+    gap: 24px;
+}
+
+.box {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+}
+
+.box-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.box-head h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.box-head p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.box-icon {
+    padding-top: 4px;
+    color: var(--pink);
+}
+
+.link-btn {
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: var(--pink);
+    font: 600 14px 'Lora', serif;
+    cursor: pointer;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+/* Alamat */
+.address-card {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    background: var(--mint-soft);
+    font-size: 14px;
+    animation: pop-in 0.25s;
+}
+
+.address-empty {
+    margin: 0 0 16px;
+    color: var(--muted);
+}
+
+.tag {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.note-field {
+    margin: 16px 0 0;
+}
+
+/* Pilihan kartu (kurir) */
+.opt-card {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.opt-card input {
+    margin: 0;
+    accent-color: var(--pink);
+}
+
+.opt-card:hover {
+    border-color: var(--pink);
+}
+
+.opt-card:has(input:checked) {
+    border-color: var(--pink);
+    background: var(--pink-soft);
+}
+
+.opt-card.off {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.opt-icon {
+    color: var(--ink);
+}
+
+.opt-body b {
+    display: block;
+}
+
+.opt-body small {
+    color: var(--muted);
+}
+
+.opt-price {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.delivery-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    font-size: 14px;
+}
+
+.delivery-box p {
+    margin: 4px 0;
+    color: var(--muted);
+}
+
+.delivery-box .field {
+    margin: 12px 0 0;
+}
+
+/* Tombol geser (poin) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: #DDDDDD;
+    transition: background 0.2s;
+}
+
+.switch span::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s;
+}
+
+.switch input:checked + span {
+    background: var(--pink);
+}
+
+.switch input:checked + span::before {
+    transform: translateX(20px);
+}
+
+.switch input:disabled + span {
+    opacity: 0.5;
+}
+
+#points-note {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+/* Metode pembayaran */
+.pay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.pay-opt input {
+    position: absolute;
+    opacity: 0;
+}
+
+.pay-opt span {
+    display: block;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.pay-opt:hover span {
+    border-color: var(--pink);
+}
+
+.pay-opt input:checked + span {
+    border-color: var(--pink);
+    background: var(--pink-soft);
+    color: var(--pink);
+}
+
+.pay-opt input:focus-visible + span {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+/* Ringkasan */
+.summary {
+    padding: 24px;
+}
+
+.summary h3 {
+    margin: 0 0 16px;
+}
+
+.sum-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.sum-thumb {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--mint) center / cover no-repeat;
+}
+
+.sum-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.voucher {
+    display: flex;
+    margin: 16px 0 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.voucher input {
+    flex: 1;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.voucher button {
+    padding: 0 20px;
+    border: 0;
+    background: var(--pink-soft);
+    color: var(--pink);
+    font: 700 14px 'Lora', serif;
+    cursor: pointer;
+}
+
+.voucher button:disabled {
+    opacity: 0.6;
+}
+
+.voucher-msg {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.voucher-msg.ok {
+    color: var(--ink);
+}
+
+.voucher-msg.err {
+    color: var(--pink);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.summary-row.total {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+}
+
+.summary-row.total b {
+    color: var(--pink);
+    font-size: 22px;
+}
+
+.earn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    color: var(--pink);
+    font-size: 14px;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.terms input {
+    accent-color: var(--pink);
+}
+
+/* Modal alamat */
+.modal-card.wide {
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.addr-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.addr-opt {
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.addr-opt input {
+    margin: 4px 0 0;
+    accent-color: var(--pink);
+}
+
+.addr-opt small {
+    display: block;
+    color: var(--muted);
+}
+
+.addr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0 0 28px;
+}
+
+.addr-actions form {
+    margin: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.map-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 80px;
+    margin-bottom: 16px;
+    border: 1px dashed var(--mint);
+    border-radius: 12px;
+    background: var(--mint-soft);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Tablet dan HP */
+@media (max-width: 1024px) {
+    .checkout {
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .checkout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+    }
+
+    .progress .line {
+        width: 24px;
+    }
+
+    .box {
+        padding: 16px;
+    }
+
+    .opt-card {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .opt-icon {
+        display: none;
+    }
+
+    .pay-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

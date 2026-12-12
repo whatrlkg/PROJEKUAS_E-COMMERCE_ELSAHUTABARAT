@@ -1,0 +1,583 @@
+
+/* ==========================================
+   ELIVTA BAKERY - CUSTOM CAKE PAGE
+========================================== */
+
+/* Header halaman */
+.page-head .hint {
+    margin: 8px 0 0;
+}
+
+.note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    font-size: 14px;
+}
+
+.note .i {
+    color: var(--ink);
+}
+
+/* ==========================================
+   GALERI CUSTOM CAKE
+========================================== */
+
+.custom-gallery {
+    width: 100%;
+    margin-top: 32px;
+}
+
+.custom-gallery-heading {
+    margin-bottom: 22px;
+}
+
+.custom-gallery-heading .eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.custom-gallery-heading .block-title {
+    margin: 0 0 8px;
+}
+
+.custom-gallery-heading > p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Grid galeri */
+.custom-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+}
+
+/* Kartu galeri */
+.custom-gallery-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(48, 41, 35, .05);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.custom-gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(48, 41, 35, .10);
+}
+
+.custom-gallery-image-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #F7F3ED;
+}
+
+/* Area foto: rasio dan tinggi konsisten */
+.custom-gallery-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #F7F3ED;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: zoom-in;
+    line-height: 0;
+    text-align: center;
+}
+
+.custom-gallery-image img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
+}
+
+.custom-gallery-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Tombol lihat foto */
+.custom-gallery-zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 30px;
+    background: rgba(48, 41, 35, .80);
+    color: #FFFFFF;
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.custom-gallery-image:hover .custom-gallery-zoom,
+.custom-gallery-image:focus-visible .custom-gallery-zoom {
+    opacity: 1;
+}
+
+/* Placeholder jika foto belum ada */
+.custom-gallery-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background: #F7F3ED;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: default;
+}
+
+.placeholder-symbol {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--pink);
+    font-size: 23px;
+}
+
+/* Informasi desain */
+.custom-gallery-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 112px;
+    padding: 15px 16px 17px;
+    background: #FFFFFF;
+}
+
+.custom-gallery-info h3 {
+    margin: 0 0 7px;
+    color: var(--ink);
+    font: 500 17px 'Playfair Display', serif;
+    line-height: 1.4;
+}
+
+.custom-gallery-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.custom-gallery-footnote {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   FORM PEMESANAN
+========================================== */
+
+.form-area {
+    margin-top: 56px;
+}
+
+.form-card {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+}
+
+.form-card h2 {
+    margin: 0 0 24px;
+}
+
+.counter {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    margin: 0;
+}
+
+.form-card textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.field-error {
+    margin: 8px 0 0;
+    color: var(--pink);
+    font-size: 13px;
+}
+
+/* Jenis acara */
+.choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.choice,
+.size-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.choice input,
+.size-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice span {
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 14px;
+    text-align: center;
+    transition: all .15s;
+}
+
+.choice:hover span,
+.size-card:hover {
+    border-color: var(--pink);
+}
+
+.choice input:checked + span {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.choice input:focus-visible + span,
+.size-card:has(input:focus-visible) {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+/* Ukuran kue */
+.size-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.size-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: all .15s;
+}
+
+.size-card:has(input:checked) {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+}
+
+.size-name {
+    font: 400 18px 'Playfair Display', serif;
+}
+
+.size-portion {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.size-price {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+/* Upload foto */
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 24px;
+    border: 1px dashed var(--pink);
+    border-radius: 12px;
+    background: var(--pink-soft);
+    color: var(--pink);
+    text-align: center;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.dropzone:hover,
+.dropzone.drag {
+    background: #F2D3DA;
+}
+
+.dropzone small {
+    color: var(--muted);
+}
+
+.previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.previews:not(:empty) {
+    margin-top: 12px;
+}
+
+.preview {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    background: var(--mint) center / cover no-repeat;
+}
+
+.preview button {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+/* ==========================================
+   PANEL ESTIMASI HARGA
+========================================== */
+
+.estimate .btn {
+    margin-top: 12px;
+}
+
+.estimate .btn:first-of-type {
+    margin-top: 16px;
+}
+
+
+.estimate .est-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #F7F3ED;
+}
+
+.estimate .est-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.estimate .est-photo-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+.estimate .est-photo small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.estimate .link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   LIGHTBOX
+========================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, .88);
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox img {
+    max-width: min(900px, 100%);
+    max-height: 85vh;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .15);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.lb-btn:hover {
+    background: var(--pink);
+}
+
+.lb-close {
+    top: 24px;
+    right: 24px;
+}
+
+.lb-prev {
+    left: 24px;
+    transform: rotate(180deg);
+}
+
+.lb-next {
+    right: 24px;
+}
+
+.lb-count {
+    position: absolute;
+    bottom: 24px;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+    .custom-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-area {
+        margin-top: 40px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .choices {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .size-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .lb-prev {
+        left: 8px;
+    }
+
+    .lb-next {
+        right: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .custom-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .custom-gallery-info {
+        min-height: auto;
+    }
+
+    .custom-gallery-zoom {
+        opacity: 1;
+    }
+
+    .form-area {
+        grid-template-columns: 1fr;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+}

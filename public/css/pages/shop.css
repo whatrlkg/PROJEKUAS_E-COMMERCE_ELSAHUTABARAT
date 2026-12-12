@@ -1,0 +1,378 @@
+/* Halaman belanja: Produk, Detail, Keranjang, Custom Cake,
+   Checkout, Pembayaran, Pelacakan, Login/Daftar */
+
+/* Judul halaman */
+.page-head {
+    margin: 32px 0 24px;
+}
+
+.page-head h1 {
+    margin: 8px 0 0;
+}
+
+.crumb {
+    margin: 0;
+    color: #888888;
+    font-size: 14px;
+}
+
+.block-title {
+    margin: 32px 0 16px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Produk: pencarian, urutan, pagination */
+.bar {
+    display: flex;
+    gap: 16px;
+}
+
+.bar input,
+.bar select {
+    margin: 0;
+}
+
+.bar input {
+    flex: 1;
+}
+
+.bar select {
+    width: 200px;
+}
+
+.result-info {
+    margin: 16px 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination a {
+    display: block;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+}
+
+.pagination .active a {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #FFFFFF;
+}
+
+.empty-box .btn {
+    margin-top: 16px;
+}
+
+/* Detail produk */
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.detail .img {
+    aspect-ratio: 1;
+}
+
+.detail-info h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+.detail-meta {
+    margin: 0 0 16px;
+    color: var(--muted);
+}
+
+.detail-price {
+    margin: 0 0 16px;
+    color: var(--pink);
+    font: 700 28px 'Playfair Display', serif;
+}
+
+.qty {
+    width: 96px;
+}
+
+/* Tombol berjajar */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Panel ringkasan (Keranjang, Checkout, Estimasi) */
+.panel h3 {
+    margin: 0 0 16px;
+}
+
+.panel .btn {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.panel .link {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.summary-row.total {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Keranjang */
+.two {
+    display: grid;
+    grid-template-columns: 65fr 35fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item h3 {
+    margin: 8px 0 4px;
+    font-size: 18px;
+}
+
+.cart-item small {
+    display: block;
+    color: var(--muted);
+}
+
+.cart-item .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Custom Cake & Checkout: pilihan berbentuk kartu */
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.option input {
+    margin: 0;
+}
+
+.option small {
+    display: block;
+    color: var(--muted);
+}
+
+.option:has(input:checked) {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+}
+
+.pay-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.pay-grid .option {
+    justify-content: center;
+    margin: 0;
+}
+
+.char-count {
+    float: right;
+    color: var(--muted);
+}
+
+/* Pembayaran */
+.panel.center {
+    position: static;
+    max-width: 480px;
+    margin: 48px auto;
+    text-align: center;
+}
+
+.qr {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+    margin: 24px auto;
+    border: 2px dashed var(--mint);
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.va {
+    margin: 16px 0;
+    font: 700 24px 'Lora', serif;
+    letter-spacing: 0.08em;
+}
+
+.panel.center .actions {
+    justify-content: center;
+}
+
+.panel.center .btn {
+    width: auto;
+    margin-top: 0;
+}
+
+/* Pelacakan */
+.timeline {
+    display: flex;
+    margin: 32px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline li {
+    position: relative;
+    flex: 1;
+    padding-top: 36px;
+    color: #999999;
+    text-align: center;
+}
+
+.timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--line);
+}
+
+.timeline li.done {
+    color: var(--ink);
+}
+
+.timeline li.done::before {
+    background: var(--pink);
+}
+
+.track-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.track-item small {
+    display: block;
+    color: var(--muted);
+}
+
+/* Login & Daftar */
+.auth-card {
+    position: static;
+    max-width: 440px;
+    margin: 64px auto;
+}
+
+.auth-card .chips {
+    margin-top: 0;
+}
+
+.guest-link {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .two,
+    .detail {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .bar {
+        flex-wrap: wrap;
+    }
+
+    .bar select {
+        width: 100%;
+    }
+
+    .pay-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cart-item {
+        flex-direction: column;
+    }
+
+    .cart-item .side {
+        align-items: flex-start;
+    }
+
+    .timeline {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .timeline li {
+        padding: 0 0 0 40px;
+        text-align: left;
+    }
+
+    .timeline li::before {
+        top: 0;
+        left: 0;
+    }
+    @media (max-width: 480px) {
+    .actions .btn {
+        width: 100%;
+    }
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+
+    .detail-info h1 {
+        font-size: 26px;
+    }
+}
+}

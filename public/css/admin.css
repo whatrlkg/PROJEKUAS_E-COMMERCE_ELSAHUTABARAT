@@ -1,0 +1,376 @@
+
+/* =====================================
+   ELIVTA ADMIN - GLOBAL STYLE
+===================================== */
+
+:root {
+    --admin-maroon: #62091D;
+    --admin-dark: #4D0718;
+    --admin-cream: #F7F3ED;
+    --admin-beige: #E9DED0;
+    --admin-text: #302923;
+    --admin-muted: #81776E;
+    --admin-white: #FFFFFF;
+    --admin-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   LAYOUT
+===================================== */
+
+.adm {
+    display: flex;
+    min-height: 100vh;
+    background: var(--admin-cream);
+}
+
+.side {
+    flex-shrink: 0;
+    background: var(--admin-dark);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.side .logo {
+    color: var(--admin-white);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-decoration: none;
+}
+
+.nv {
+    color: #e5d9d8;
+    padding: 13px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.nv:hover {
+    background: rgba(255,255,255,.09);
+    color: #fff;
+}
+
+.nv.on {
+    background: #fff;
+    color: var(--admin-dark);
+}
+
+.cnt {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    padding: 30px 35px;
+    color: var(--admin-text);
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+.cnt h1 {
+    color: var(--admin-dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.cnt h2 {
+    color: var(--admin-dark);
+}
+
+.cnt h3 {
+    color: var(--admin-dark);
+    font-size: 17px;
+    margin-top: 30px;
+    margin-bottom: 14px;
+}
+
+/* =====================================
+   GENERAL LAYOUT CLASSES
+===================================== */
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.feat {
+    padding: 24px;
+    background: var(--admin-white);
+    border: 1px solid var(--admin-beige);
+    border-radius: var(--admin-radius);
+    text-align: left;
+    transition: .2s ease;
+}
+
+.feat:hover {
+    border-color: #c6a5a8;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: var(--admin-white);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tbl th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--admin-muted);
+    background: #faf7f3;
+    white-space: nowrap;
+}
+
+.tbl td,
+.tbl th {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0e9e1;
+    vertical-align: middle;
+}
+
+.tbl td {
+    color: #51473f;
+    font-size: 13px;
+}
+
+.tbl tr:last-child td {
+    border-bottom: none;
+}
+
+.tbl tbody tr:hover {
+    background: #fcfaf7;
+}
+
+.thumb {
+    width: 56px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--admin-cream);
+    object-fit: cover;
+}
+
+/* =====================================
+   ACTIONS
+===================================== */
+
+.act {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.act select {
+    margin: 0;
+    width: auto;
+}
+
+.act .btn {
+    padding: 8px 16px;
+}
+
+.nofix {
+    position: static;
+    max-width: 560px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--admin-maroon);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn:hover {
+    background: var(--admin-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+input,
+select,
+textarea {
+    max-width: 100%;
+    font-family: inherit;
+}
+
+.cnt input,
+.cnt select,
+.cnt textarea {
+    border: 1px solid var(--admin-beige);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--admin-text);
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+.cnt input:focus,
+.cnt select:focus,
+.cnt textarea:focus {
+    border-color: var(--admin-maroon);
+}
+
+.cnt label {
+    display: block;
+    margin-bottom: 7px;
+    color: #5e5148;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.order-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.order-form select,
+.order-form input {
+    width: auto;
+    margin: 0;
+    padding: 8px 12px;
+}
+
+.order-form input {
+    width: 130px;
+}
+
+/* =====================================
+   FLASH MESSAGE
+===================================== */
+
+.flash {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.flash.ok {
+    color: #386844;
+    background: #eaf3eb;
+}
+
+.flash.err {
+    color: #9b3434;
+    background: #f8e9e9;
+}
+
+/* =====================================
+   BADGES / STATUS
+===================================== */
+
+.chip {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f7eee9;
+    color: #70452f;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 850px) {
+    .cnt {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .adm {
+        flex-direction: column;
+    }
+
+    .side {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .side .logo {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .cnt {
+        padding: 22px 15px;
+        overflow-x: auto;
+    }
+
+    .cnt h1 {
+        font-size: 23px;
+    }
+
+    .tbl {
+        min-width: 600px;
+    }
+
+    .head {
+        align-items: flex-start;
+    }
+
+    .feat {
+        padding: 18px;
+    }
+}

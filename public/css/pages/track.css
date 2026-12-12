@@ -1,0 +1,370 @@
+/* Pelacakan Pesanan */
+
+.crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 32px 0 24px;
+    color: #888888;
+    font-size: 14px;
+}
+
+.hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* Kepala */
+.t-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.t-head h1 {
+    margin: 4px 0 8px;
+    font-size: 44px;
+}
+
+.t-chip {
+    padding: 8px 20px;
+    border-radius: 20px;
+    background: var(--pink-soft);
+    color: var(--pink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.t-chip.mint {
+    background: var(--mint);
+    color: var(--ink);
+}
+
+.t-chip.grey {
+    background: #EEEEEE;
+    color: var(--muted);
+}
+
+/* Tata letak */
+.t-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+    align-items: start;
+}
+
+.t-main,
+.t-side {
+    display: grid;
+    gap: 24px;
+}
+
+.t-card {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #FFFFFF;
+}
+
+.t-card h2 {
+    margin: 0 0 24px;
+    font-size: 26px;
+}
+
+/* Timeline */
+.tl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tl li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    padding-bottom: 32px;
+    animation: tl-in 0.4s ease both;
+}
+
+.tl li:nth-child(2) { animation-delay: 0.08s; }
+.tl li:nth-child(3) { animation-delay: 0.16s; }
+.tl li:nth-child(4) { animation-delay: 0.24s; }
+.tl li:nth-child(5) { animation-delay: 0.32s; }
+
+.tl li:last-child {
+    padding-bottom: 0;
+}
+
+/* Garis penghubung antar langkah */
+.tl li::after {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: var(--line);
+}
+
+.tl li:last-child::after {
+    display: none;
+}
+
+.tl li.link::after {
+    background: var(--pink);
+}
+
+.tl-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--line);
+    color: #AAAAAA;
+}
+
+.tl li.done .tl-dot,
+.tl li.now .tl-dot {
+    background: var(--pink);
+    color: #FFFFFF;
+}
+
+.tl li.now .tl-dot {
+    animation: pulse 1.8s infinite;
+}
+
+.tl b {
+    display: block;
+    font-size: 18px;
+}
+
+.tl li.next b {
+    color: #999999;
+}
+
+.tl small {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+@keyframes tl-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(205, 123, 139, 0.5); }
+    70%  { box-shadow: 0 0 0 12px rgba(205, 123, 139, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(205, 123, 139, 0); }
+}
+
+.t-cancel {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #F4F4F4;
+    color: var(--muted);
+}
+
+.t-cancel p {
+    margin: 0;
+}
+
+/* Detail pesanan */
+.t-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.t-item:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.t-thumb {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: var(--mint) center / cover no-repeat;
+}
+
+.t-thumb.no-photo {
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.t-item-info b {
+    display: block;
+    font-size: 18px;
+}
+
+.t-item-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.t-price {
+    font-size: 18px;
+}
+
+.t-refs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.t-refs img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Informasi pengiriman */
+.t-meta {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.t-meta li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+}
+
+.t-meta .i {
+    margin-top: 2px;
+    color: var(--muted);
+}
+
+.t-meta small {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.t-meta b {
+    display: block;
+    font-size: 15px;
+}
+
+.eta {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--pink-soft);
+}
+
+.eta small {
+    display: block;
+    color: var(--muted);
+}
+
+.eta b {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Pembayaran */
+.pay-main {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.pay-main b {
+    font-size: 20px;
+}
+
+.pay-break {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.pay-break li {
+    display: flex;
+    justify-content: space-between;
+}
+
+.points-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    color: var(--pink);
+    font-size: 14px;
+}
+
+/* Tombol */
+.t-side .btn,
+.t-actions .btn {
+    width: 100%;
+    min-height: 48px;
+}
+
+.t-actions {
+    display: grid;
+    gap: 12px;
+}
+
+/* Tablet dan HP */
+@media (max-width: 900px) {
+    .t-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .t-head h1 {
+        font-size: 32px;
+    }
+
+    .t-card {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .t-head {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .t-item {
+        grid-template-columns: 56px 1fr;
+    }
+
+    .t-price {
+        grid-column: 2;
+    }
+}

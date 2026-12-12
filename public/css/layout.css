@@ -1,0 +1,289 @@
+/* Promo strip, navbar, footer, dan tombol Chat Toko */
+
+/* Promo strip */
+.strip {
+    padding: 6px;
+    background: var(--pink);
+    color: #FFFFFF;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Navbar */
+.nav {
+    position: relative;
+    z-index: 30;
+    height: 64px;
+    background: var(--mint);
+}
+
+.nav-in {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font: 600 18px 'Playfair Display', serif;
+}
+
+.mark {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.links {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    gap: 48px;
+    transform: translateX(-50%);
+}
+
+.links a {
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.icons a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.cartlink {
+    position: relative;
+}
+
+.cartlink b {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--pink);
+    color: #FFFFFF;
+    font-size: 11px;
+}
+/* Menu mobile (disembunyikan di desktop) */
+.menu-toggle,
+.burger,
+.backdrop,
+.mobile-only {
+    display: none;
+}
+
+.burger {
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.burger-close {
+    display: none;
+}
+
+/* Footer */
+.foot {
+    margin-top: 64px;
+    padding: 48px 0 16px;
+    background: var(--mint-soft);
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.foot h4 {
+    margin: 0 0 16px;
+}
+
+.foot p {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.flinks {
+    display: flex;
+    gap: 16px;
+}
+
+.flinks a {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ct {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--pink);
+}
+
+.ct span {
+    color: var(--ink);
+}
+
+.copy {
+    margin-top: 32px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Chat Toko */
+.chat {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 28px;
+    background: var(--pink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .links {
+        gap: 32px;
+    }
+
+    .icons {
+        gap: 16px;
+    }
+
+    .cols {
+        gap: 24px;
+    }
+}
+
+/* HP */
+@media (max-width: 768px) {
+        .icons .desk,
+    .icons .cartlink {
+        display: none;
+    }
+
+    .burger {
+        display: grid;
+    }
+
+    /* Panel menu */
+    .links {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        z-index: 20;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px;
+        border-radius: 0 0 16px 16px;
+        background: #FFFFFF;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        transform: none;
+    }
+
+    .links a {
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 16px;
+    }
+
+    .links a:last-child {
+        border-bottom: 0;
+    }
+
+    .links a:hover {
+        color: var(--pink);
+    }
+
+    .mobile-only {
+        display: flex;
+    }
+
+    /* Latar gelap di belakang menu */
+    .backdrop {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        left: 0;
+        z-index: 10;
+        display: none;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    /* Saat menu terbuka */
+    .menu-toggle:checked ~ .links,
+    .menu-toggle:checked ~ .backdrop {
+        display: flex;
+    }
+
+    .menu-toggle:checked ~ .backdrop {
+        display: block;
+    }
+
+    .menu-toggle:checked ~ .icons .burger-open {
+        display: none;
+    }
+
+    .menu-toggle:checked ~ .icons .burger-close {
+        display: block;
+    }
+
+    /* Footer dan Chat Toko */
+    .cols {
+        grid-template-columns: 1fr;
+    }
+
+    .chat {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .chat-label {
+        display: none;
+    }
+}

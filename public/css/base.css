@@ -1,0 +1,76 @@
+/* Token, reset, tipografi, dan utilitas grid */
+
+:root {
+    --pink: #CD7B8B;
+    --pink-soft: #F7E3E7;
+    --mint: #A2EEDD;
+    --mint-soft: #EFFBF8;
+    --ink: #3A3A3A;
+    --muted: #777777;
+    --line: #E8E8E8;
+    --radius: 16px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 'Lora', serif;
+    color: var(--ink);
+    background: #FFFFFF;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+h1 { font-size: 40px; }
+h2 { font-size: 30px; }
+h3 { font-size: 20px; }
+
+a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.i {
+    flex: none;
+    vertical-align: middle;
+}
+
+.grid3,
+.grid4 {
+    display: grid;
+    gap: 24px;
+}
+
+.grid3 { grid-template-columns: repeat(3, 1fr); }
+.grid4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+    h1 { font-size: 28px; }
+
+    .grid3,
+    .grid4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
